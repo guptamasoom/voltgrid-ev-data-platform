@@ -1,6 +1,11 @@
 # VoltGrid synthetic data generator (PySpark, Databricks/Glue)
 # Scale: 2000 stations, 8000 chargers, 500k customers, 1M sessions/day default
+from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
+
+spark = SparkSession.getActiveSession() or SparkSession.builder.appName(
+    "voltgrid-synthetic-generator"
+).getOrCreate()
 
 N_STATIONS = 2000
 N_CHARGERS = 8000
