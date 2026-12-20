@@ -44,8 +44,9 @@ flowchart LR
 - **Streaming:** Kafka topics (telemetry, faults, session events,
   live payments, RFID), 10-minute watermark, overheating alerts
 - **Quality:** DQ audit table, row level security demo
-- **Scale test:** 2,000 stations, 8,000 chargers, 10 lakh sessions —
-  Silver pipeline 48 second mein
+- **Scale test:** 2,000 stations, 8,000 chargers, 1 crore sessions —
+  quarantine + dedupe ke baad 1,00,00,000 saaf Silver rows Delta mein
+  S3 par, 108 second mein, read-back verified
 
 ## CI
 Har push par GitHub Actions: lint (ruff), syntax check, unit tests.
